@@ -1,0 +1,50 @@
+name: BloxCine Telegram-to-YouTube Factory
+
+on:
+  workflow_dispatch:
+    inputs:
+      privacy:
+        description: "YouTube upload privacy (public, unlisted, private)"
+        required: false
+        default: "public"
+
+jobs:
+  render-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install FFmpeg & Headless Chromium
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg chromium-browser || sudo apt-get install -y ffmpeg chromium
+      - name: Install Python Dependencies
+        run: pip install -r requirements.txt
+      - name: Run BloxCine Pro v4.1 Full HD Render & YouTube Publish
+        env:
+          CHROME_PATH: /usr/bin/chromium-browser
+          UPLOAD_PRIVACY: ${{ github.event.inputs.privacy || 'public' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ ! -x "$CHROME_PATH" ]; then export CHROME_PATH=$(command -v chromium || command -v google-chrome || command -v chromium-browser); fi
+          python3 scripts/pipeline_runner.py projects/inbox
+      - name: Upload Rendered MP4 Backup Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloxcine-final-mp4
+          path: projects/inbox/out/final.mp4
+          if-no-files-found: ignore
