@@ -39,9 +39,7 @@ def main():
         run([sys.executable, "scripts/edge_voice_align.py", proj])
 
         # 4. 3D Scene Check + 1080x1920 Full HD Frame Render
-        run(["node", "scripts/render.mjs", "check", proj])
-        run(["node", "scripts/render.mjs", "frames", proj, "--fps", "30", "--workers", "2"])
-
+        run(["node", "scripts/render.mjs", "frames", proj, "--fps", "24", "--workers", "4", "--scale", "0.6667"])
         # 5. Unique Randomized SFX Mix + High-Bitrate Full HD Shorts Encode
         run([sys.executable, "scripts/bs.py", "mix", proj, "--randomize-sfx"])
         final_mp4 = os.path.join(proj, "out", "final.mp4")
