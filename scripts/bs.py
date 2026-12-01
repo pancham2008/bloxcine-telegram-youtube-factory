@@ -452,7 +452,7 @@ def cmd_encode(proj, opt):
     cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', str(rj['fps']), '-i', os.path.join(frames, '%05d.jpg')]
     mix = os.path.join(B, 'mix.wav'); audio = os.path.exists(mix) and not opt.get('no-audio')
     if audio: cmd += ['-i', mix]
-    cmd += ['-c:v', 'libx264', '-profile:v', 'high', '-level', '4.2', '-preset', opt.get('preset', 'medium'), '-crf', str(opt.get('crf', 16)), '-pix_fmt', 'yuv420p', '-movflags', '+faststart']
+    cmd += ['-vf', 'scale=1080:1920:flags=lanczos', '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.2', '-preset', opt.get('preset', 'medium'), '-crf', str(opt.get('crf', 16)), '-pix_fmt', 'yuv420p', '-movflags', '+faststart']
     if audio: cmd += ['-c:a', 'aac', '-b:a', '256k', '-shortest']
     cmd += [out]; subprocess.run(cmd, check=True)
     print(f'video: {out}  ({rj["width"]}x{rj["height"]} @ {rj["fps"]}fps, {rj["duration"]:.2f}s, audio: {"yes" if audio else "no"})')
