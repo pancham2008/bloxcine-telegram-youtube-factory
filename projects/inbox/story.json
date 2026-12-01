@@ -13,10 +13,11 @@
       "science shorts",
       "hallucinations",
       "sleep science",
-      "randy gardner"
+      "randy gardner",
+      "sleep experiment"
     ],
-    "description_bonus_fact": "Clue check: Randy Gardner set the world record in 1964 — by Day 11 he couldn't tell a street sign from a person. His doctor was Stanford sleep researcher William Dement.",
-    "first_comment": "Day 3 is when your visual cortex starts firing without input — the brain literally hallucinates to fill the silence. No sleep = your mind builds its own horror movie. 👁️ Follow for more brain science you won't find in a textbook."
+    "description_bonus_fact": "Clue check: the day counter on the bunker monitor reads 1 in the opening shot — it's already ticking. By the final shot it reads 11, and the reflection in the blast door matches the opening frame exactly.",
+    "first_comment": "Day 3 is when your visual cortex starts firing without input — the brain literally hallucinates to fill the silence. No sleep = your mind builds its own horror movie. 👁️ Which day would break you first?"
   },
   "style": {
     "caption": {
@@ -34,16 +35,23 @@
   },
   "cast": {
     "subject": {
-      "preset": "protagonist",
-      "outfit": "flannel",
-      "eyes": "dual_catchlight_glossy",
-      "expr": "confident"
+      "preset": "worker",
+      "shirt": "#3a4a5a",
+      "shirtDesign": "plain",
+      "pants": "#2a2a2a",
+      "hair": "short",
+      "hairColor": "#1a1008",
+      "expr": "cool"
     },
     "shadow": {
-      "preset": "shadow_figure",
-      "outfit": "glitch",
-      "eyes": "glowing",
-      "expr": "menacing"
+      "preset": "villain",
+      "shirt": "#0a0a0a",
+      "shirtDesign": "plain",
+      "pants": "#0a0a0a",
+      "hair": "short",
+      "hairColor": "#0a0a0a",
+      "skin": "#0a0a0a",
+      "expr": "evil"
     }
   },
   "shots": [
@@ -58,25 +66,41 @@
       "cast": {
         "subject": {
           "spot": "center",
-          "expr": "confident",
+          "expr": "cool",
           "do": []
         }
       },
+      "props": [
+        {
+          "type": "alarm",
+          "at": [
+            1.8,
+            0.9,
+            2.2
+          ],
+          "scale": 0.8
+        }
+      ],
       "camera": {
         "on": "subject",
         "shot": "medium",
-        "move": "push"
+        "angle": "low",
+        "move": "push",
+        "amount": 0.18
       },
       "fx": [
+        {
+          "at": 0,
+          "sfx": "riser",
+          "gain": 0.6
+        },
         {
           "at": "brain",
           "pause": 0.4
         },
         {
-          "at": 0,
-          "sfx": "metal_clang",
-          "seed": 4471,
-          "gain": 0.75
+          "at": "sleep?",
+          "punch": 0.13
         }
       ]
     },
@@ -88,33 +112,52 @@
       "lines": [
         "In 1964, Randy Gardner stayed awake",
         "for *11 straight days.*",
+        "No drugs. No tricks.",
         "Just a bunker, a clock — and a brain slowly eating itself."
       ],
       "cast": {
         "subject": {
           "spot": "center",
-          "expr": "confident",
-          "do": []
+          "expr": "cool",
+          "do": [
+            {
+              "do": "look",
+              "at": 0.5,
+              "yaw": -0.2,
+              "dur": 0.6
+            }
+          ]
         }
       },
+      "props": [
+        {
+          "type": "alarm",
+          "at": [
+            1.8,
+            0.9,
+            2.2
+          ],
+          "scale": 0.8
+        }
+      ],
       "camera": {
         "on": "subject",
         "shot": "medium",
-        "move": "drift"
+        "angle": "eye",
+        "move": "push",
+        "amount": 0.14
       },
       "fx": [
         {
           "at": "11",
-          "stamp": {
-            "text": "DAY 1",
-            "color": "#c9a84c"
-          }
+          "stamp": "DAY 1",
+          "sfx": "stamp",
+          "gain": 0.8
         },
         {
-          "at": 0.1,
-          "sfx": "low_hum",
-          "seed": 2208,
-          "gain": 0.5
+          "at": "itself.",
+          "sfx": "whoosh",
+          "gain": 0.55
         }
       ]
     },
@@ -125,23 +168,29 @@
       "in": "cut",
       "lines": [
         "Day One — your brain is *sharper than ever.*",
+        "Hyperfocused. Confident.",
         "The prefrontal cortex floods with dopamine.",
         "It tells you you're fine."
       ],
       "cast": {
         "subject": {
           "spot": "center",
-          "expr": "confident",
+          "expr": "proud",
           "do": [
             {
               "do": "walk",
               "at": 0,
               "to": [
-                0.6,
+                0.5,
                 0,
                 -1.5
               ],
               "dur": 1.4
+            },
+            {
+              "do": "nod",
+              "at": 1.6,
+              "dur": 0.6
             }
           ]
         }
@@ -149,14 +198,18 @@
       "camera": {
         "on": "subject",
         "shot": "medium",
-        "move": "orbit"
+        "angle": "low",
+        "move": "orbit-left",
+        "amount": 0.15
       },
       "fx": [
         {
           "at": "sharper",
-          "punch": 0.1,
-          "sfx": "sub_boom",
-          "gain": 0.6
+          "punch": 0.11
+        },
+        {
+          "at": "fine.",
+          "bulb": "subject"
         }
       ]
     },
@@ -164,7 +217,7 @@
       "beat": "tension",
       "set": "bunker",
       "mood": "storm",
-      "in": "dissolve",
+      "in": "glitch",
       "lines": [
         "Day Three — the shadows *move.*",
         "Not metaphorically.",
@@ -174,154 +227,32 @@
       "cast": {
         "subject": {
           "spot": "center",
-          "expr": "anxious",
+          "expr": "nervous",
           "do": [
             {
               "do": "look",
               "at": 0.5,
-              "to": "shadow",
+              "yaw": 0.5,
+              "dur": 0.7
+            },
+            {
+              "do": "shake",
+              "at": 1.3,
               "dur": 0.8
             }
           ]
         },
         "shadow": {
           "spot": "far",
-          "expr": "menacing",
+          "expr": "evil",
           "do": [
             {
               "do": "walk",
-              "at": 0.3,
+              "at": 0.4,
               "to": [
-                -2.5,
+                -2.2,
                 0,
-                -3
-              ],
-              "dur": 1.6
-            }
-          ]
-        }
-      },
-      "camera": {
-        "on": "shadow",
-        "shot": "full",
-        "move": "push"
-      },
-      "fx": [
-        {
-          "at": 0,
-          "stamp": {
-            "text": "DAY 3",
-            "color": "#4a7fa5"
-          }
-        },
-        {
-          "at": "move.",
-          "shake": 0.09
-        },
-        {
-          "at": 0.1,
-          "sfx": "low_hum",
-          "seed": 2208,
-          "gain": 0.7
-        },
-        {
-          "at": "steel.",
-          "speedlines": {
-            "color": "#2a3d50"
-          },
-          "dur": 0.5
-        }
-      ]
-    },
-    {
-      "beat": "rehook",
-      "set": "bunker",
-      "mood": "horror",
-      "in": "snap_cut",
-      "lines": [
-        "But Day Seven is when it gets",
-        "*genuinely terrifying.*"
-      ],
-      "cast": {
-        "subject": {
-          "spot": "center",
-          "expr": "paranoid",
-          "do": [
-            {
-              "do": "shake",
-              "at": 0.3,
-              "dur": 1.2
-            }
-          ]
-        }
-      },
-      "camera": {
-        "on": "subject",
-        "shot": "closeup",
-        "move": "push"
-      },
-      "fx": [
-        {
-          "at": 0,
-          "stamp": {
-            "text": "DAY 7",
-            "color": "#8b2020"
-          }
-        },
-        {
-          "at": 0,
-          "sfx": "alarm_buzz",
-          "seed": 7793,
-          "gain": 0.95
-        },
-        {
-          "at": "terrifying.",
-          "flash": true,
-          "color": "#8b2020"
-        },
-        {
-          "at": "terrifying.",
-          "punch": 0.18,
-          "sfx": "sub_boom"
-        }
-      ]
-    },
-    {
-      "beat": "climax",
-      "set": "bunker",
-      "mood": "horror",
-      "in": "flash",
-      "lines": [
-        "Paranoia rewires every signal.",
-        "The emergency alarm doesn't sound like a warning.",
-        "It sounds like *a voice.*",
-        "Saying your name.",
-        "Your brain *can no longer tell what is real.*"
-      ],
-      "cast": {
-        "subject": {
-          "spot": "center",
-          "expr": "paranoid",
-          "do": [
-            {
-              "do": "look",
-              "at": 0.8,
-              "to": "shadow",
-              "dur": 1
-            }
-          ]
-        },
-        "shadow": {
-          "spot": "deep",
-          "expr": "menacing",
-          "do": [
-            {
-              "do": "walk",
-              "at": 0.6,
-              "to": [
-                0,
-                0,
-                -2.5
+                -2.8
               ],
               "dur": 1.8
             }
@@ -329,28 +260,171 @@
         }
       },
       "camera": {
-        "on": [
-          "subject",
-          "shadow"
-        ],
+        "on": "subject",
         "shot": "medium",
-        "move": "pull"
+        "angle": "eye",
+        "move": "handheld",
+        "whip": {
+          "to": "shadow",
+          "at": "steel.",
+          "dur": 0.26,
+          "shot": "full"
+        }
+      },
+      "fx": [
+        {
+          "at": 0,
+          "stamp": "DAY 3",
+          "sfx": "stamp",
+          "gain": 0.75
+        },
+        {
+          "at": "move.",
+          "shake": 0.09,
+          "dur": 0.3
+        },
+        {
+          "at": "yours.",
+          "sfx": "alert",
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "beat": "rehook",
+      "set": "bunker",
+      "mood": "horror",
+      "in": "flash",
+      "lines": [
+        "But Day Seven is when it gets",
+        "*genuinely terrifying.*"
+      ],
+      "cast": {
+        "subject": {
+          "spot": "center",
+          "expr": "scared",
+          "do": [
+            {
+              "do": "tremble",
+              "at": 0.3,
+              "dur": 1.4
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "subject",
+        "shot": "close",
+        "angle": "low",
+        "move": "push",
+        "amount": 0.22
+      },
+      "fx": [
+        {
+          "at": 0,
+          "stamp": "DAY 7",
+          "sfx": "stamp",
+          "gain": 0.9
+        },
+        {
+          "at": 0,
+          "sfx": "alert",
+          "gain": 0.95
+        },
+        {
+          "at": "terrifying.",
+          "punch": 0.19
+        },
+        {
+          "at": "terrifying.",
+          "flash": true
+        },
+        {
+          "at": "terrifying.",
+          "shake": 0.14,
+          "dur": 0.3
+        }
+      ]
+    },
+    {
+      "beat": "climax",
+      "set": "bunker",
+      "mood": "horror",
+      "in": "cut",
+      "lines": [
+        "Paranoia rewires every signal.",
+        "The emergency alarm doesn't sound like a warning anymore.",
+        "It sounds like *a voice.*",
+        "Saying your name.",
+        "Your brain *can no longer tell what is real.*"
+      ],
+      "cast": {
+        "subject": {
+          "spot": "center",
+          "expr": "scared",
+          "do": [
+            {
+              "do": "look",
+              "at": 0.3,
+              "yaw": 0.6,
+              "dur": 0.7
+            },
+            {
+              "do": "look",
+              "at": 1.2,
+              "yaw": -0.6,
+              "dur": 0.7
+            },
+            {
+              "do": "tremble",
+              "at": 2,
+              "dur": 1.2
+            }
+          ]
+        },
+        "shadow": {
+          "spot": "far",
+          "expr": "evil",
+          "do": [
+            {
+              "do": "walk",
+              "at": 0.8,
+              "to": [
+                -1.5,
+                0,
+                -2
+              ],
+              "dur": 1.6
+            }
+          ]
+        }
+      },
+      "camera": {
+        "on": "subject",
+        "shot": "medium",
+        "angle": "eye",
+        "move": "handheld"
       },
       "fx": [
         {
           "at": 0.1,
-          "sfx": "low_hum",
-          "seed": 2208,
-          "gain": 0.6
+          "sfx": "riser",
+          "gain": 0.5
         },
         {
           "at": "voice.",
-          "punch": 0.14,
-          "sfx": "tension_hit"
+          "punch": 0.14
         },
         {
           "at": "real.",
-          "shake": 0.12
+          "shake": 0.12,
+          "dur": 0.35
+        },
+        {
+          "at": "real.",
+          "icon": "exclaim",
+          "on": "subject",
+          "dur": 0.8
         }
       ]
     },
@@ -358,7 +432,7 @@
       "beat": "climax",
       "set": "bunker",
       "mood": "bloodmoon",
-      "in": "dissolve",
+      "in": "glitch",
       "lines": [
         "Day Eleven.",
         "The blast door opens.",
@@ -369,13 +443,18 @@
       "cast": {
         "subject": {
           "spot": "center",
-          "expr": "dissociated",
-          "outfit": "glitch",
-          "eyes": "glowing"
+          "expr": "shock",
+          "do": [
+            {
+              "do": "scared",
+              "at": 0.8,
+              "dur": 1.4
+            }
+          ]
         },
         "shadow": {
-          "spot": "door",
-          "expr": "menacing",
+          "spot": "far",
+          "expr": "evil",
           "do": [
             {
               "do": "walk",
@@ -383,45 +462,55 @@
               "to": [
                 0,
                 0,
-                -1.5
+                -1.2
               ],
-              "dur": 2
+              "dur": 2.2
             },
             {
-              "do": "lean",
-              "at": 1.8,
-              "dur": 0.8
+              "do": "look",
+              "at": 2,
+              "yaw": 0,
+              "dur": 0.6
             }
           ]
         }
       },
       "camera": {
         "on": "shadow",
-        "shot": "closeup",
-        "move": "push"
+        "shot": "full",
+        "angle": "low",
+        "move": "push",
+        "amount": 0.2,
+        "crash": {
+          "at": "name.",
+          "dur": 0.34,
+          "shot": "extreme"
+        }
       },
       "fx": [
         {
           "at": 0,
-          "stamp": {
-            "text": "DAY 11",
-            "color": "#cc1a1a"
-          }
+          "stamp": "DAY 11",
+          "sfx": "stamp",
+          "gain": 0.9
         },
         {
           "at": 0,
-          "sfx": "breath_reverb",
-          "seed": 113,
-          "gain": 1
+          "sfx": "whoosh_long",
+          "gain": 0.8
         },
         {
           "at": "name.",
-          "punch": 0.22,
-          "sfx": "sub_boom"
+          "punch": 0.22
         },
         {
           "at": "name.",
-          "shake": 0.18
+          "shake": 0.18,
+          "dur": 0.4
+        },
+        {
+          "at": "name.",
+          "flash": true
         }
       ]
     },
@@ -430,7 +519,7 @@
       "loop": true,
       "set": "bunker",
       "mood": "golden",
-      "in": "cross_dissolve",
+      "in": "fade",
       "lines": [
         "It's your *reflection.*",
         "In the steel blast door.",
@@ -441,13 +530,18 @@
       "cast": {
         "subject": {
           "spot": "center",
-          "expr": "dissociated",
+          "expr": "blank",
           "do": [
             {
               "do": "look",
               "at": 0,
-              "to": "door",
-              "dur": 1
+              "yaw": 0,
+              "dur": 0.8
+            },
+            {
+              "do": "nod",
+              "at": 1.6,
+              "dur": 0.6
             }
           ]
         }
@@ -455,34 +549,33 @@
       "camera": {
         "on": "subject",
         "shot": "medium",
+        "angle": "low",
         "move": "pull"
       },
       "fx": [
         {
           "at": 0,
-          "sfx": "metal_clang",
-          "seed": 4471,
-          "gain": 0.6
+          "sfx": "day_chime",
+          "gain": 0.8
         },
         {
           "at": "monster",
-          "flash": true,
-          "color": "#c9a84c"
+          "flash": true
         },
         {
           "at": "are.",
-          "title": {
-            "text": "NEVER SLEEP.",
-            "style": "banner",
-            "bg": "#cc1a1a",
-            "color": "#e8e4d8"
-          },
+          "glint": "subject"
+        },
+        {
+          "at": "are.",
+          "title": "NEVER SLEEP.",
+          "style": "banner",
           "dur": 1.4
         },
         {
           "at": "are.",
-          "punch": 0.16,
-          "sfx": "noir_sting"
+          "sfx": "whoosh",
+          "gain": 0.9
         }
       ]
     }
