@@ -110,7 +110,7 @@ try {
     console.log(`${info.frames} frames @ ${info.fps}fps (${info.duration.toFixed(2)}s). ${todo.length} to render, ${workers} worker(s).`);
     const T0 = Date.now(); let done = 0, stopped = false;
     await Promise.all(Array.from({ length: workers }, async (_, w) => {
-      const b = await openEngine(chrome, port, qs({ fps }));
+      const b = await openEngine(chrome, port, qs({ fps, scale: opt.scale ? Number(opt.scale) : undefined }));
       for (let k = w; k < todo.length; k += workers) {
         if (budget && Date.now() - T0 > budget) { stopped = true; break; }
         const i = todo[k]; save(path.join(dir, String(i).padStart(5, '0') + '.jpg'), await b.evaluate(`ENGINE.frame(${i})`)); done++;
