@@ -385,15 +385,15 @@ function finishCam(F, sh, t, spec) {
 // ============================================================== moods
 let curSunDir = V(14, 26, 18).normalize(); let curMood = null, curSetForMood = null;
 const MOODS = {
-  day:       { top: '#1548d6', hor: '#8cc3ff', bot: '#6aa8f0', fog: ['#a6cdff', 70, 320], hemi: ['#d4e8ff', '#77705e', 1.7],  sun: ['#fff2d8', 3.3, [14, 26, 18]],  stars: 0, clouds: 1, bloom: [.28, .95], exp: 1.0,  particles: null },
-  sunset:    { top: '#2e2a78', hor: '#ff9a5c', bot: '#d97a50', fog: ['#f0a070', 60, 260], hemi: ['#ffd2b0', '#5a4050', 1.25], sun: ['#ffb070', 2.8, [-22, 10, 14]], stars: 0, clouds: 1, bloom: [.40, .85], exp: 1.0,  particles: { color: '#ffd89a', speed: .4, count: 80 } },
-  night:     { top: '#010208', hor: '#0a1636', bot: '#050b1e', fog: ['#060c22', 30, 200], hemi: ['#2a3f8a', '#0a0d18', .9],   sun: ['#7f9cff', .55, [-10, 26, 12]], stars: 1, clouds: 0, bloom: [.55, .72], exp: 1.05, particles: { color: '#9ab4ff', speed: .35, count: 90 } },
-  horror:    { top: '#020605', hor: '#0d221c', bot: '#040c0a', fog: ['#071410', 14, 95],  hemi: ['#2d5e50', '#060a09', .75],  sun: ['#6effd2', .45, [-8, 22, 10]],  stars: 1, clouds: 0, bloom: [.68, .62], exp: .95,  particles: { color: '#7dffcf', speed: .55, count: 140 } },
-  bloodmoon: { top: '#0c0104', hor: '#5c0c18', bot: '#1e0408', fog: ['#2b070e', 18, 120], hemi: ['#a82436', '#160408', .95],  sun: ['#ff3b4e', 1.35, [-14, 20, 14]],stars: 1, clouds: 0, bloom: [.72, .58], exp: 1.02, particles: { color: '#ff4d5a', speed: .9, count: 150 } },
-  storm:     { top: '#060a10', hor: '#1d2d40', bot: '#0f1824', fog: ['#1a2736', 16, 110], hemi: ['#5a7696', '#111820', .9],   sun: ['#a8c8f0', .8, [12, 24, 10]],   stars: 0, clouds: 1, bloom: [.48, .75], exp: .96,  particles: { color: '#c4dcff', speed: 6.5, count: 220, rain: true } },
-  cyberpunk: { top: '#060114', hor: '#2c0a54', bot: '#120426', fog: ['#1c0638', 22, 150], hemi: ['#b833ff', '#00d4ff', 1.15], sun: ['#ff2e93', 1.4, [18, 18, 16]],  stars: 1, clouds: 0, bloom: [.82, .52], exp: 1.08, particles: { color: '#00f0ff', speed: 1.1, count: 140 } },
-  golden:    { top: '#4a2c0c', hor: '#ffbe66', bot: '#d98a38', fog: ['#f2b568', 50, 240], hemi: ['#ffe5b4', '#6b4826', 1.45], sun: ['#ffd27a', 3.1, [-24, 12, 16]], stars: 0, clouds: 1, bloom: [.46, .82], exp: 1.04, particles: { color: '#ffe599', speed: .45, count: 100 } },
-  noir:      { top: '#050507', hor: '#1e2026', bot: '#0d0e12', fog: ['#14161a', 20, 130], hemi: ['#7a808c', '#0b0c0e', .85],  sun: ['#e6ecf5', 1.6, [20, 26, 12]],  stars: 1, clouds: 0, bloom: [.42, .78], exp: .95,  particles: { color: '#cfd4dc', speed: .5, count: 100 } },
+  day:       { top: '#1548d6', hor: '#8cc3ff', bot: '#6aa8f0', fog: ['#a6cdff', 70, 320], hemi: ['#d4e8ff', '#77705e', 1.55], sun: ['#fff2d8', 2.6, [14, 26, 18]],  stars: 0, clouds: 1, bloom: [.14, .98], exp: .96,  particles: null },
+  sunset:    { top: '#2e2a78', hor: '#ff9a5c', bot: '#d97a50', fog: ['#f0a070', 60, 260], hemi: ['#ffd2b0', '#5a4050', 1.15], sun: ['#ffb070', 2.2, [-22, 10, 14]], stars: 0, clouds: 1, bloom: [.20, .94], exp: .95,  particles: { color: '#ffd89a', speed: .4, count: 80 } },
+  night:     { top: '#010208', hor: '#0a1636', bot: '#050b1e', fog: ['#060c22', 30, 200], hemi: ['#2a3f8a', '#0a0d18', .85],  sun: ['#7f9cff', .55, [-10, 26, 12]], stars: 1, clouds: 0, bloom: [.24, .88], exp: .98,  particles: { color: '#9ab4ff', speed: .35, count: 90 } },
+  horror:    { top: '#020605', hor: '#0d221c', bot: '#040c0a', fog: ['#071410', 18, 110], hemi: ['#356e5e', '#080e0c', .82],  sun: ['#6effd2', .45, [-8, 22, 10]],  stars: 1, clouds: 0, bloom: [.26, .88], exp: .92,  particles: { color: '#7dffcf', speed: .55, count: 140 } },
+  bloodmoon: { top: '#0c0104', hor: '#5c0c18', bot: '#1e0408', fog: ['#2b070e', 20, 130], hemi: ['#a83242', '#160408', .90],  sun: ['#ff4b5e', 1.1, [-14, 20, 14]], stars: 1, clouds: 0, bloom: [.28, .86], exp: .94,  particles: { color: '#ff4d5a', speed: .9, count: 150 } },
+  storm:     { top: '#060a10', hor: '#1d2d40', bot: '#0f1824', fog: ['#1a2736', 18, 120], hemi: ['#5a7696', '#111820', .88],  sun: ['#a8c8f0', .8, [12, 24, 10]],   stars: 0, clouds: 1, bloom: [.22, .90], exp: .94,  particles: { color: '#c4dcff', speed: 6.5, count: 220, rain: true } },
+  cyberpunk: { top: '#060114', hor: '#2c0a54', bot: '#120426', fog: ['#1c0638', 24, 150], hemi: ['#b833ff', '#00d4ff', 1.05], sun: ['#ff2e93', 1.2, [18, 18, 16]],  stars: 1, clouds: 0, bloom: [.32, .85], exp: .98,  particles: { color: '#00f0ff', speed: 1.1, count: 140 } },
+  golden:    { top: '#4a2c0c', hor: '#ffbe66', bot: '#d98a38', fog: ['#f2b568', 55, 240], hemi: ['#ffe5b4', '#6b4826', 1.25], sun: ['#ffd27a', 2.2, [-24, 12, 16]], stars: 0, clouds: 1, bloom: [.20, .94], exp: .94,  particles: { color: '#ffe599', speed: .45, count: 100 } },
+  noir:      { top: '#050507', hor: '#1e2026', bot: '#0d0e12', fog: ['#14161a', 22, 130], hemi: ['#7a808c', '#0b0c0e', .82],  sun: ['#e6ecf5', 1.35, [20, 26, 12]], stars: 1, clouds: 0, bloom: [.20, .92], exp: .92,  particles: { color: '#cfd4dc', speed: .5, count: 100 } },
 };
 const DARK_MOOD_SET = new Set(['night', 'horror', 'bloodmoon', 'storm', 'cyberpunk', 'noir']);
 
@@ -449,7 +449,7 @@ function setMood(mood, set) {
   sky.visible = !set.noSky; scene.fog.far = set.noSky ? 2000 : m.fog[2]; scene.background = null;
   bloom.strength = m.bloom[0]; bloom.threshold = m.bloom[1]; renderer.toneMappingExposure = m.exp;
   const dk = DARK_MOOD_SET.has(mood);
-  camLight.intensity = dk ? (set.interior ? 5 : 7) : 0;
+  camLight.intensity = dk ? (set.interior ? 2.6 : 4.2) : 0;
   const nl = set.nightLight; if (dk && nl) { nightFill.position.set(...nl.pos); nightFill.color.set(nl.color); nightFill.intensity = nl.intensity; } else nightFill.intensity = 0;
   set.setMood?.(mood);
 }

@@ -385,9 +385,9 @@ export const SETS = {
       box(2.2, 4.4, 5.5, M('#3c424a', { metalness: .5 }), sx, 2.2, -2, g);
       for (let sy = 1; sy <= 3.6; sy += 1.2) box(1.8, .7, 1.4, M('#8c6b43'), sx, sy, -2, g);
     }
-    const alarmMat = emissive('#ff1a2a', 2.4);
+    const alarmMat = emissive('#ff2a3c', 1.15);
     sph(.35, alarmMat, 0, 5.6, -8.5, g, 14);
-    const alarmL = new THREE.PointLight('#ff1a2a', 18, 22, 1.4); alarmL.position.set(0, 5.2, -7.8); g.add(alarmL);
+    const alarmL = new THREE.PointLight('#ff2a3c', 8, 20, 1.6); alarmL.position.set(0, 5.2, -7.8); g.add(alarmL);
     const lights = interiorLights(g, [[0, 5.8, 0]]);
     return {
       group: g, interior: true,
@@ -401,10 +401,10 @@ export const SETS = {
       crowd: { center: [0, 0, 4], yaw: 180 },
       setMood(m) {
         const dk = DARK_MOODS.has(m);
-        for (const L of lights) L.intensity = dk ? 12 : 34;
-        alarmL.intensity = (m === 'horror' || m === 'bloodmoon' || m === 'storm') ? 35 : 14;
+        for (const L of lights) L.intensity = dk ? 10 : 24;
+        alarmL.intensity = (m === 'horror' || m === 'bloodmoon' || m === 'storm') ? 14 : 6;
       },
-      nightLight: { pos: [0, 5, -6], color: '#ff2233', intensity: 24 }
+      nightLight: { pos: [0, 5, -6], color: '#ff3344', intensity: 10 }
     };
   },
 
