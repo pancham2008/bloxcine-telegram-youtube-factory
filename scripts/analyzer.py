@@ -29,6 +29,22 @@ V4_PRESETS = {
     'principal', 'ghost'
 }
 
+
+EXPR_ALIASES = {
+    'confident': 'proud', 'cool': 'smirk', 'evil': 'menacing', 'creepy': 'menacing',
+    'anxious': 'nervous', 'worried': 'nervous', 'paranoid': 'terrified', 'fear': 'terrified',
+    'panicked': 'terrified', 'dissociated': 'blank', 'numb': 'blank', 'empty': 'blank',
+    'shocked': 'shock', 'stunned': 'shock', 'mad': 'furious', 'serious': 'cold',
+    'calm': 'cold', 'focused': 'determined', 'crying': 'cry', 'happy_smile': 'happy',
+}
+MOVE_ALIASES = {
+    'orbit': 'orbit-left', 'zoom': 'push', 'zoom-in': 'push', 'zoom-out': 'pull',
+    'dolly': 'push', 'pan': 'drift',
+}
+ACTION_ALIASES = {
+    'tremble': 'shake', 'shiver': 'shake', 'scared': 'shake', 'lean': 'nod', 'stare': 'look',
+}
+
 VALID_EXPRESSIONS = {
     'smile', 'grin', 'happy', 'laugh', 'smirk', 'surprised', 'shock', 'scared', 'sad', 'cry', 'angry',
     'furious', 'sleepy', 'asleep', 'yawn', 'strain', 'sus', 'love', 'dead', 'wink', 'nervous', 'blank',
@@ -136,9 +152,12 @@ def analyze_story(story, fix=False, history=None):
             style['grain'] = 0.04
             fixes_applied.append('Enabled subtle film grain (0.04)')
 
-    if not style.get('watermark'):
-        issues.append('No channel watermark configured in style.watermark (recommended for brand identity).')
-        score -= 4
+    if not style.get('watermark') or style.get('watermark') in ('@ThePancham', '@YourChannel', '@BloxCineStudio'):
+        issues.append(f'Watermark is "{style.get("watermark")}" — standardizing to @BloxTwistStories.')
+        score -= 3
+        if fix:
+            style['watermark'] = '@BloxTwistStories'
+            fixes_applied.append('Standardized watermark to @BloxTwistStories')
 
     # 3. Cast & Presets
     cast = st.get('cast', {})
@@ -153,8 +172,12 @@ def analyze_story(story, fix=False, history=None):
                 v4_preset_used = True
             ex = cspec.get('expr')
             if ex and ex not in VALID_EXPRESSIONS:
-                issues.append(f'Cast "{cname}" uses unknown expression "{ex}".')
+                mapped = EXPR_ALIASES.get(str(ex).lower(), 'cold')
+                issues.append(f'Cast "{cname}" uses unknown expression "{ex}" -> mapped to "{mapped}".')
                 score -= 4
+                if fix:
+                    cspec['expr'] = mapped
+                    fixes_applied.append(f'Mapped cast "{cname}" expression "{ex}" -> "{mapped}"')
 
     # 4. Shots, Phase-2 3-Second Punch-In Rule, Kallaway Hook & Rehook
     shots = st.get('shots', [])
@@ -210,12 +233,29 @@ def analyze_story(story, fix=False, history=None):
             if sh.get('beat') in ('rehook', 'twist') or sh.get('in') in ('glitch', 'whip', 'flash', 'zoom') or (si > 0 and mood != shots[si - 1].get('mood', 'day')):
                 has_rehook = True
 
+        if isinstance(cam, dict) and cam.get('move') in MOVE_ALIASES:
+            old_m = cam['move']
+            new_m = MOVE_ALIASES[old_m]
+            issues.append(f'Shot {si + 1}: camera move "{old_m}" -> mapped to "{new_m}".')
+            if fix:
+                cam['move'] = new_m
+                fixes_applied.append(f'Shot {si + 1}: mapped camera move "{old_m}" -> "{new_m}"')
         for aname, aspec in (sh.get('cast') or {}).items():
             if isinstance(aspec, dict):
                 ex = aspec.get('expr')
                 if ex and ex not in VALID_EXPRESSIONS:
-                    issues.append(f'Shot {si + 1} actor "{aname}": unknown expression "{ex}".')
+                    mapped = EXPR_ALIASES.get(str(ex).lower(), 'cold')
+                    issues.append(f'Shot {si + 1} actor "{aname}": unknown expression "{ex}" -> mapped to "{mapped}".')
                     score -= 3
+                    if fix:
+                        aspec['expr'] = mapped
+                        fixes_applied.append(f'Shot {si + 1} "{aname}": mapped expression "{ex}" -> "{mapped}"')
+                for act in (aspec.get('do') or []):
+                    if isinstance(act, dict) and act.get('do') in ACTION_ALIASES:
+                        oa = act['do']; na = ACTION_ALIASES[oa]
+                        if fix:
+                            act['do'] = na
+                            fixes_applied.append(f'Shot {si + 1} "{aname}": mapped action "{oa}" -> "{na}"')
 
     # Kallaway Hook check (Shot 1)
     s0 = shots[0]
