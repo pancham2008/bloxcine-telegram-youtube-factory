@@ -1,6 +1,6 @@
 {
-  "schema_version": "5.0.0-stage1",
-  "updated_utc": "2026-12-02T09:41:28Z",
+  "schema_version": "6.0.0-radar-bridge",
+  "updated_utc": "2026-12-03T05:46:54Z",
   "channel": "BloxTwist",
   "confidence": 0.5,
   "confidence_reason": "very small sample (<3 videos)",
@@ -9,6 +9,20 @@
   "avg_views": 1.0,
   "winner_hooks": [],
   "avoid_lessons": [],
+  "radar_opportunity": {
+    "niche_label": "Roblox Cinematic Drama & Twist Stories",
+    "recommended_angle": "GTA VI",
+    "top_outliers": [
+      {
+        "title": "GTA VI",
+        "views": 1728511,
+        "views_per_hour": 14428.3,
+        "outlier_multiplier": 2.94,
+        "source_handle": "@Flamingo"
+      }
+    ],
+    "originality_rule": "NEVER copy competitor script or visuals — create a 100% original angle inspired by this niche demand."
+  },
   "phase2_rules": [
     "Open with 0-2.5s Four-S curiosity hook",
     "Trigger visual punch-in at 3.0s and rehook at 20s",
