@@ -1,6 +1,6 @@
 {
   "schema_version": "6.0.0-radar-bridge",
-  "updated_utc": "2026-12-04T11:01:15Z",
+  "updated_utc": "2026-12-05T11:01:01Z",
   "channel": "BloxTwist",
   "confidence": 0.5,
   "confidence_reason": "very small sample (<3 videos)",
@@ -15,16 +15,16 @@
     "top_outliers": [
       {
         "title": "LANKYBOX Playing POPPY PLAYTIME CHAPTER 5!? (FULL GAMEPLAY!)",
-        "views": 9018042,
-        "views_per_hour": 1310.4,
-        "outlier_multiplier": 9.6,
+        "views": 9036606,
+        "views_per_hour": 1308.5,
+        "outlier_multiplier": 9.16,
         "source_handle": "@LankyBox"
       },
       {
         "title": "LankyBox FORGOT TO STOP RECORDING in ESCAPE TSUNAMI FOR BRAINROTS!? (SHOCKING TRUTH REVEALED!)",
-        "views": 3243363,
-        "views_per_hour": 449.2,
-        "outlier_multiplier": 3.45,
+        "views": 3248337,
+        "views_per_hour": 448.4,
+        "outlier_multiplier": 3.29,
         "source_handle": "@LankyBox"
       }
     ],
